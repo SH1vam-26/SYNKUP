@@ -51,12 +51,12 @@ const prompt = ai.definePrompt({
   output: {schema: AutoFillFromResumeOutputSchema},
   prompt: `You are an expert resume parser, tasked with extracting information to pre-fill a student profile.
 
-  Analyze the following resume text and extract the relevant information. Return a JSON object conforming to the following schema:
-  ${JSON.stringify(AutoFillFromResumeOutputSchema.shape, null, 2)}
+  Analyze the following resume and extract the relevant information.
 
-  If a field cannot be extracted from the resume, return null for that field. Do not hallucinate or invent any information.  Skills, projects, and experiences should be returned as JSON arrays, with null if there are none.
+  If a field cannot be extracted from the resume, return null for that field. Do not hallucinate or invent any information.
+  Skills, projects, and experiences should be returned as arrays of strings. If none are found, return an empty array or null.
 
-  Resume Text: {{{resumeDataUri}}}
+  Resume: {{media url=resumeDataUri}}
   `,
 });
 
