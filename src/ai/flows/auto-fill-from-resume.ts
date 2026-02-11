@@ -24,8 +24,8 @@ const AutoFillFromResumeOutputSchema = z.object({
   fullName: z.string().nullable().describe('The full name of the student.'),
   email: z.string().nullable().describe('The email address of the student.'),
   phone: z.string().nullable().describe('The phone number of the student.'),
-  linkedin: z.string().nullable().describe('The LinkedIn profile URL of the student.'),
-  github: z.string().nullable().describe('The GitHub profile URL of the student.'),
+  linkedin: z.string().url().nullable().describe('The LinkedIn profile URL of the student. Must be a full URL.'),
+  github: z.string().url().nullable().describe('The GitHub profile URL of the student. Must be a full URL.'),
   bio: z.string().nullable().describe('A brief biography of the student.'),
   education: z
     .object({
