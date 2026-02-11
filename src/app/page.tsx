@@ -9,7 +9,7 @@ export default function Home() {
         <div className="flex items-center gap-4 mb-8">
           <AetherfolioLogo className="h-12 w-12 text-primary" />
           <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl font-headline">
-            Aetherfolio
+            SYNKUP
           </h1>
         </div>
         <p className="max-w-xl text-center text-lg text-muted-foreground mb-12">

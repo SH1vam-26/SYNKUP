@@ -15,8 +15,8 @@ export default function OnboardingPage() {
 
   useEffect(() => {
     try {
-      const storedProfile = localStorage.getItem('aetherfolio-profile');
-      const storedMode = localStorage.getItem('aetherfolio-mode') as 'manual' | 'ai' | null;
+      const storedProfile = localStorage.getItem('synkup-profile');
+      const storedMode = localStorage.getItem('synkup-mode') as 'manual' | 'ai' | null;
 
       if (storedMode) setMode(storedMode);
       
@@ -41,7 +41,7 @@ export default function OnboardingPage() {
         <div className="container mx-auto flex justify-between items-center">
             <Link href="/" className="flex items-center gap-2 text-xl font-bold font-headline">
               <AetherfolioLogo className="h-6 w-6 text-primary" />
-              Aetherfolio
+              SYNKUP
             </Link>
         </div>
       </header>

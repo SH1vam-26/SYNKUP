@@ -62,8 +62,8 @@ export function OnboardingWizard({ initialProfile, mode }: OnboardingWizardProps
   const handleFinalSubmit = () => {
     setCurrentStep(prev => prev + 1);
     console.log("Final Profile:", methods.getValues());
-    localStorage.removeItem('aetherfolio-profile');
-    localStorage.removeItem('aetherfolio-mode');
+    localStorage.removeItem('synkup-profile');
+    localStorage.removeItem('synkup-mode');
     window.scrollTo(0,0);
   };
 

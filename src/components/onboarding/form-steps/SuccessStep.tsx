@@ -12,7 +12,7 @@ export default function SuccessStep() {
       </div>
       <h2 className="text-3xl font-bold mb-2 font-headline">All Set!</h2>
       <p className="text-muted-foreground text-lg max-w-md mb-8">
-        Your Aetherfolio is ready. You've successfully created your profile.
+        Your SYNKUP is ready. You've successfully created your profile.
       </p>
       <Link href="/">
         <Button size="lg">Back to Home</Button>

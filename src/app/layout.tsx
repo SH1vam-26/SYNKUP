@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'Aetherfolio: AI-Powered Student Portfolio',
+  title: 'SYNKUP: AI-Powered Student Portfolio',
   description: 'Create your professional student portfolio in minutes with AI assistance.',
 };
 

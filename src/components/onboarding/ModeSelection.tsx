@@ -44,8 +44,8 @@ export function ModeSelection() {
       startParsing(async () => {
         const result = await parseResumeAction({ resumeDataUri });
         if (result.success && result.data) {
-          localStorage.setItem('aetherfolio-profile', JSON.stringify(result.data));
-          localStorage.setItem('aetherfolio-mode', 'ai');
+          localStorage.setItem('synkup-profile', JSON.stringify(result.data));
+          localStorage.setItem('synkup-mode', 'ai');
           router.push('/onboarding');
         } else {
           setShowScanning(false);
@@ -73,8 +73,8 @@ export function ModeSelection() {
   };
   
   const handleManualStart = () => {
-    localStorage.removeItem('aetherfolio-profile');
-    localStorage.setItem('aetherfolio-mode', 'manual');
+    localStorage.removeItem('synkup-profile');
+    localStorage.setItem('synkup-mode', 'manual');
   };
 
   if (showScanning && isParsing) {
