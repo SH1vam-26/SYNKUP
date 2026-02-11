@@ -16,7 +16,7 @@ import ReviewStep from './form-steps/ReviewStep';
 import SuccessStep from './form-steps/SuccessStep';
 import { useToast } from '@/hooks/use-toast';
 import { PersonalDetailsSchema, EducationSchema, SkillsSchema, ProjectsSchema, ExperienceSchema } from '@/lib/schema';
-import type { ZodType, z } from 'zod';
+import { z, type ZodType } from 'zod';
 
 const steps = [
   { id: 'personal', title: 'Personal Details', schema: PersonalDetailsSchema },
