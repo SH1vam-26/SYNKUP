@@ -36,8 +36,25 @@ const AutoFillFromResumeOutputSchema = z.object({
     .nullable()
     .describe('The education details of the student.'),
   skills: z.array(z.string()).nullable().describe('A list of the student skills.'),
-  projects: z.array(z.string()).nullable().describe('A list of the student projects.'),
-  experience: z.array(z.string()).nullable().describe('A list of the student work experiences.'),
+  projects: z
+    .array(
+      z.object({
+        name: z.string().describe('The name or title of the project.'),
+        description: z.string().describe('A brief description of the project, including technologies used if available.'),
+      })
+    )
+    .nullable()
+    .describe('A list of projects. For each project, extract its name and a description.'),
+  experience: z
+    .array(
+      z.object({
+        title: z.string().describe('The job title or position.'),
+        company: z.string().describe('The name of the company.'),
+        description: z.string().describe('A brief description of the roles and responsibilities in this position.'),
+      })
+    )
+    .nullable()
+    .describe('A list of work experiences. For each experience, extract the title, company, and a description of the role.'),
 });
 export type AutoFillFromResumeOutput = z.infer<typeof AutoFillFromResumeOutputSchema>;
 
@@ -51,10 +68,13 @@ const prompt = ai.definePrompt({
   output: {schema: AutoFillFromResumeOutputSchema},
   prompt: `You are an expert resume parser, tasked with extracting information to pre-fill a student profile.
 
-  Analyze the following resume and extract the relevant information.
+  Analyze the following resume and extract the relevant information based on the schema.
 
-  If a field cannot be extracted from the resume, return null for that field. Do not hallucinate or invent any information.
-  Skills, projects, and experiences should be returned as arrays of strings. If none are found, return an empty array or null.
+  - If a field cannot be extracted from the resume, return null for that field. Do not hallucinate or invent any information.
+  - For LinkedIn and GitHub, if you find a URL, it must be a complete and valid URL including the protocol (http or https).
+  - For \`projects\` and \`experience\`, if you cannot find any, return an empty array \`[]\` or null.
+  - For \`experience\`, extract each role as a separate object. Include the title, company, and a summary of responsibilities/achievements.
+  - For \`projects\`, extract each project as a separate object. Include the project name/title and a description.
 
   Resume: {{media url=resumeDataUri}}
   `,

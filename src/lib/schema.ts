@@ -14,8 +14,23 @@ export const AiProfileSchema = z.object({
     college: z.string().nullable(),
   }).nullable(),
   skills: z.array(z.string()).nullable(),
-  projects: z.array(z.string()).nullable(),
-  experience: z.array(z.string()).nullable(),
+  projects: z
+    .array(
+      z.object({
+        name: z.string(),
+        description: z.string(),
+      })
+    )
+    .nullable(),
+  experience: z
+    .array(
+      z.object({
+        title: z.string(),
+        company: z.string(),
+        description: z.string(),
+      })
+    )
+    .nullable(),
 });
 
 type AiProfile = z.infer<typeof AiProfileSchema>;
@@ -92,7 +107,7 @@ export function convertAiProfileToFormState(aiProfile: AiProfile): StudentProfil
             college: aiProfile.education?.college ?? '',
         },
         skills: aiProfile.skills ?? [],
-        projects: aiProfile.projects?.map(p => ({ value: p })) ?? [],
-        experience: aiProfile.experience?.map(e => ({ value: e })) ?? [],
+        projects: aiProfile.projects?.map(p => ({ value: `${p.name}: ${p.description}` })) ?? [],
+        experience: aiProfile.experience?.map(e => ({ value: `${e.title} at ${e.company}. ${e.description}` })) ?? [],
     };
 }
