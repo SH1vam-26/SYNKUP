@@ -109,7 +109,7 @@ export function convertAiProfileToFormState(aiProfile: AiProfile): StudentProfil
             college: aiProfile.education?.college ?? '',
         },
         skills: aiProfile.skills ?? [],
-        projects: aiProfile.projects?.map(p => ({ value: `${p.name}: ${p.description}` })) ?? [],
-        experience: aiProfile.experience?.map(e => ({ value: `${e.title} at ${e.company}. ${e.description}` })) ?? [],
+        projects: aiProfile.projects?.map(p => ({ value: [p.name, p.description].filter(Boolean).join(': ') })).filter(p => p.value) ?? [],
+        experience: aiProfile.experience?.map(e => ({ value: [e.title && e.company ? `${e.title} at ${e.company}`: e.title, e.description].filter(Boolean).join('. ') })).filter(e => e.value) ?? [],
     };
 }
