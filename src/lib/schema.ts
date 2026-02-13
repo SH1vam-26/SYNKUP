@@ -63,6 +63,8 @@ export const ExperienceSchema = z.object({
   experience: z.array(z.object({ value: z.string().min(1, "Experience description cannot be empty.") })).optional(),
 });
 
+export const SkillsProjectsSchema = z.object({ ...SkillsSchema.shape, ...ProjectsSchema.shape });
+
 export const StudentProfileSchema = PersonalDetailsSchema.extend({
   education: EducationSchema,
   skills: SkillsSchema.shape.skills,

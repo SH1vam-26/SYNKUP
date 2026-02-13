@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useForm, FormProvider } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 
-import { StudentProfileSchema, type StudentProfile } from '@/lib/schema';
+import { StudentProfileSchema, type StudentProfile, PersonalDetailsSchema, EducationSchema, SkillsProjectsSchema, ExperienceSchema } from '@/lib/schema';
 import { WizardSteps } from './WizardSteps';
 import { WizardNav } from './WizardNav';
 
@@ -15,13 +15,12 @@ import ExperienceStep from './form-steps/ExperienceStep';
 import ReviewStep from './form-steps/ReviewStep';
 import SuccessStep from './form-steps/SuccessStep';
 import { useToast } from '@/hooks/use-toast';
-import { PersonalDetailsSchema, EducationSchema, SkillsSchema, ProjectsSchema, ExperienceSchema } from '@/lib/schema';
 import { z, type ZodType } from 'zod';
 
 const steps = [
   { id: 'personal', title: 'Personal Details', schema: PersonalDetailsSchema },
   { id: 'education', title: 'Education', schema: EducationSchema },
-  { id: 'skills-projects', title: 'Skills & Projects', schema: z.object({ ...SkillsSchema.shape, ...ProjectsSchema.shape }) },
+  { id: 'skills-projects', title: 'Skills & Projects', schema: SkillsProjectsSchema },
   { id: 'experience', title: 'Experience', schema: ExperienceSchema },
   { id: 'review', title: 'Review & Confirm', schema: z.object({}) },
 ];
