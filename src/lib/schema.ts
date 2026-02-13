@@ -18,7 +18,7 @@ export const AiProfileSchema = z.object({
     .array(
       z.object({
         name: z.string(),
-        description: z.string(),
+        description: z.string().optional(),
       })
     )
     .nullable(),

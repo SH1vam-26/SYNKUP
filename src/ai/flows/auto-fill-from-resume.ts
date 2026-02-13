@@ -40,11 +40,11 @@ const AutoFillFromResumeOutputSchema = z.object({
     .array(
       z.object({
         name: z.string().describe('The name or title of the project.'),
-        description: z.string().describe('A brief description of the project.'),
+        description: z.string().optional().describe('A brief, one-sentence description of the project.'),
       })
     )
     .nullable()
-    .describe('A list of projects. For each project, extract its name and a description of technologies used.'),
+    .describe('A list of projects. For each project, extract its name and a description.'),
   experience: z
     .array(
       z.object({
@@ -74,7 +74,7 @@ const prompt = ai.definePrompt({
   - For LinkedIn and GitHub, if you find a URL, it must be a complete and valid URL including the protocol (http or https).
   - For \`projects\` and \`experience\`, if you cannot find any, return an empty array \`[]\` or null.
   - For \`experience\`, extract each role as a separate object. Include the title, company, and a summary of responsibilities/achievements.
-  - For \`projects\`, extract each project as a separate object. Include the project name and a brief description.
+  - For \`projects\`, extract each project as a separate object. Include the project name and a brief, one-sentence description.
 
   Resume: {{media url=resumeDataUri}}
   `,
